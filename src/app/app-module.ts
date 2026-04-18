@@ -1,20 +1,21 @@
-import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
+import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing-module';
-import { App } from './app';
+import { AuthInterceptor } from './core/services/auth.interceptor';
 
 @NgModule({
-  declarations: [
-    App
-  ],
+  declarations: [AppComponent],
   imports: [
     BrowserModule,
     AppRoutingModule
   ],
   providers: [
-    provideBrowserGlobalErrorListeners(),
+    provideHttpClient(withInterceptorsFromDi()),
+    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }
   ],
-  bootstrap: [App]
+  bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {}
